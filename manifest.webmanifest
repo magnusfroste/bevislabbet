@@ -1,0 +1,1 @@
+{"name": "Bevislabbet", "short_name": "Bevislabbet", "start_url": "./", "display": "standalone", "background_color": "#f2f0fa", "theme_color": "#47379a", "lang": "sv", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

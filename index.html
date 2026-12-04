@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bevislabbet – mönster, algebra och bevis</title>
+  <meta name="description" content="Matteutmaning för dig som vill mer: generalisera mönster och figurtal med algebra, bevisa påståenden om udda och jämna tal, hitta motexempel och se visuella bevis.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#47379a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Bevislabbet</h1>
+      <p class="lead">Mönster, algebra och bevis – för dig som vill mer än att räkna. Gäller det <i>alltid</i>? Och hur vet du det?</p>
+      <div class="stations">
+        <button class="station" data-go="figur" type="button"><span class="glyph" aria-hidden="true">▢▢▢</span><b>Figurtal</b><small>förutsäg figur 100</small><em id="lvl-figur"></em><i id="star-figur"></i></button>
+        <button class="station" data-go="formel" type="button"><span class="glyph" aria-hidden="true">f(n)</span><b>Formelbyggaren</b><small>utmaning: flera vägar till samma formel</small><em id="lvl-formel"></em><i id="star-formel"></i></button>
+        <button class="station" data-go="bevis" type="button"><span class="glyph" aria-hidden="true">∴</span><b>Bevisbyggaren</b><small>udda, jämnt och delbart – bevisa det</small><em id="lvl-bevis"></em><i id="star-bevis"></i></button>
+        <button class="station" data-go="motex" type="button"><span class="glyph" aria-hidden="true">∃?</span><b>Motexempeljakten</b><small>testa, fäll eller försvara</small><em id="lvl-motex"></em><i id="star-motex"></i></button>
+        <button class="station" data-go="bild" type="button"><span class="glyph" aria-hidden="true">1+3+5</span><b>Bildbevis</b><small>se varför summan blir som den blir</small><em id="lvl-bild"></em><i id="star-bild"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">Σ</span><b>Blandat prov</b><small>åtta frågor från alla stationer</small><em id="lvl-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="note">Varje station börjar på nivå 1 (åk 7–8) och klättrar till nivå 2 (åk 9) och <b>Kluring</b>. Ledtrådar finns i tre steg – löser du utan ledtråd får du en extra stjärna. Inga klockor.</p>
+      <div class="row"><button class="secondary" type="button" data-go="info">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- Station 1: figure numbers – explore a growing pattern, then predict far-away figures -->
+    <section class="screen" id="figur" hidden>
+      <h2>Figurtal <span class="count" id="figur-count"></span></h2>
+      <div class="intro" id="figur-intro">
+        <p class="task">Mönster växer efter en regel. Bläddra mellan mönstren och öka figurnumret. <b>Förutsäg först</b> hur många det blir i nästa figur – tryck sedan på +.</p>
+        <div class="card">
+          <div class="switcher"><button type="button" class="icon" id="fx-prev" aria-label="Föregående mönster">‹</button><b id="fx-name"></b><button type="button" class="icon" id="fx-next" aria-label="Nästa mönster">›</button></div>
+          <div class="model" id="fx-fig"></div>
+          <div class="stepper"><button type="button" class="icon" id="fx-minus" aria-label="Mindre figur">−</button><span id="fx-n"></span><button type="button" class="icon" id="fx-plus" aria-label="Större figur">+</button></div>
+          <div class="table" id="fx-table"></div>
+        </div>
+        <button class="primary" type="button" id="figur-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="figur-play" hidden></div>
+      <div id="figur-result"></div>
+    </section>
+
+    <!-- Station 2: the formula builder – any formula that fits every figure is right; then see the other routes -->
+    <section class="screen" id="formel" hidden>
+      <h2>Formelbyggaren <span class="count" id="formel-count"></span></h2>
+      <div class="intro" id="formel-intro">
+        <p class="task"><b>Exempel först.</b> Ramen runt ett hål på n · n rutor. Hur många plattor har figur n? Tryck på sätten nedan – samma figur kan ses på flera sätt, och alla ger samma formel.</p>
+        <div class="card">
+          <div class="model" id="fe-fig"></div>
+          <div class="stepper"><button type="button" class="icon" id="fe-minus" aria-label="Mindre figur">−</button><span id="fe-n"></span><button type="button" class="icon" id="fe-plus" aria-label="Större figur">+</button></div>
+          <div class="routes" id="fe-routes"></div>
+        </div>
+        <p class="task">I utmaningen skriver du formeln själv. Appen testar den på figur 1–8: stämmer den för alla är den rätt – hur du än tänkte.</p>
+        <button class="primary" type="button" id="formel-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="formel-play" hidden></div>
+      <div id="formel-result"></div>
+    </section>
+
+    <!-- Station 3: build a proof from step cards -->
+    <section class="screen" id="bevis" hidden>
+      <h2>Bevisbyggaren <span class="count" id="bevis-count"></span></h2>
+      <div class="intro" id="bevis-intro">
+        <p class="task"><b>Exempel:</b> ”Summan av två jämna tal är alltid jämn.” Ett bevis ska gälla <i>alla</i> jämna tal – därför används bokstäver.</p>
+        <ol class="proof example">
+          <li><span class="kind">Ge namn</span>Ett jämnt tal kan skrivas 2a, där a är ett heltal. Kalla talen 2a och 2b.</li>
+          <li><span class="kind">Räkna</span>Summan blir 2a + 2b.</li>
+          <li><span class="kind">Skriv om</span>Bryt ut 2: 2a + 2b = 2(a + b).</li>
+          <li><span class="kind">Slutsats</span>a + b är ett heltal, så summan är 2 gånger ett heltal – alltså jämn.</li>
+        </ol>
+        <p class="task">Två fällor: <b>ett exempel</b> (4 + 6 = 10) bevisar inget om alla tal, och <b>samma bokstav</b> för två tal (2a och 2a) bevisar bara att det gäller när talen är lika.</p>
+        <button class="primary" type="button" id="bevis-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="bevis-play" hidden></div>
+      <div id="bevis-result"></div>
+    </section>
+
+    <!-- Station 4: counterexamples – test values in a lab, then decide -->
+    <section class="screen" id="motex" hidden>
+      <h2>Motexempeljakten <span class="count" id="motex-count"></span></h2>
+      <div class="intro" id="motex-intro">
+        <p class="task">Ett påstående om <i>alla</i> tal fälls av ett enda motexempel – men tusen exempel som stämmer bevisar ändå inget.</p>
+        <div class="card">
+          <p class="claim">”n² + 1 är alltid udda.”</p>
+          <ul class="log">
+            <li>n = 2: 2² + 1 = 5, udda – <b>stämmer</b> ✓</li>
+            <li>n = 4: 4² + 1 = 17, udda – <b>stämmer</b> ✓</li>
+            <li>n = 3: 3² + 1 = 10, jämnt – <b>motexempel</b> ✗</li>
+          </ul>
+          <p class="task">Ett motexempel räcker: påståendet är falskt. (Det stämmer bara när n är jämnt.)</p>
+        </div>
+        <p class="task">I labbet testar du egna tal. Hittar du ett motexempel – fäll påståendet. Tror du att det alltid stämmer – säg varför.</p>
+        <button class="primary" type="button" id="motex-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="motex-play" hidden></div>
+      <div id="motex-result"></div>
+    </section>
+
+    <!-- Station 5: proofs without words – odd numbers build squares, two staircases build a rectangle -->
+    <section class="screen" id="bild" hidden>
+      <h2>Bildbevis <span class="count" id="bild-count"></span></h2>
+      <div class="intro" id="bild-intro">
+        <p class="task">Vissa bevis syns. Ändra n och titta: vad händer med figuren – och med summan? <b>Förutsäg</b> nästa summa innan du trycker på +.</p>
+        <div class="card bild-card"></div>
+        <button class="primary" type="button" id="bild-go">Starta utmaningen</button>
+      </div>
+      <div class="play" id="bild-play" hidden></div>
+      <div id="bild-result"></div>
+    </section>
+
+    <!-- The mixed test -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Blandat prov <span class="count" id="quiz-count"></span></h2>
+      <div class="intro" id="quiz-intro" hidden></div>
+      <div class="play" id="quiz-play" hidden></div>
+      <div id="quiz-result"></div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card info">
+        <p>Bevislabbet är en utmaning i matematiskt resonemang för de elever i åk 7–9 som tycker att vanliga uppgifter är för lätta: generalisera mönster med algebra, bevisa påståenden om udda, jämna och delbara tal, hitta motexempel och läsa visuella bevis.</p>
+        <h3>Det här tränar appen (Lgr22, matematik 7–9)</h3>
+        <ul>
+          <li><b>MA.7-9.2.4</b> Mönster i talföljder och geometriska mönster samt hur de konstrueras, beskrivs och uttrycks generellt.</li>
+          <li><b>MA.7-9.2.2</b> Variablers användning i algebraiska uttryck, formler, ekvationer och funktioner.</li>
+          <li><b>MA.7-9.1.1</b> Reella tal och deras egenskaper samt talens användning i matematiska situationer.</li>
+          <li><b>MA.7-9.6.1</b> Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder.</li>
+        </ul>
+        <h3>Så kan du använda den på en lektion</h3>
+        <ul>
+          <li>Visa Formelbyggarens exempel för klassen: låt eleverna hitta egna sätt att se ramen innan ni trycker fram dem.</li>
+          <li>Låt de elever som är klara tidigt ta en station i taget (3–5 minuter) och skriva ner ett bevis med egna ord.</li>
+          <li>Avsluta med Motexempeljakten på tavlan: ”Gäller det alltid?” – rösta, testa tal, och bevisa eller fäll.</li>
+        </ul>
+        <h3>Nivåer och stjärnor</h3>
+        <p>Nivå 1 motsvarar åk 7–8, nivå 2 åk 9 och Kluring en smak av gymnasiet. Två rätt i rad på första försöket ger en nivå upp, en uppgift som missas två gånger ger en nivå ner. Rätt på första försöket ger en stjärna, utan ledtråd en till. Missade uppgifter kommer tillbaka senare i omgången.</p>
+        <p class="fine">Ingen inloggning, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
